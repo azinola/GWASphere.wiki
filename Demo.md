@@ -1,0 +1,1 @@
+If you do not have a dataset, you can generate and download a synthetic one in [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
