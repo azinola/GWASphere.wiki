@@ -23,7 +23,7 @@ cd gwasphere
 conda env create -f environment.yml
 ```
 
-This step will generate the conda environment called `gwasphere`, with R, python and all required packages.
+This step will generate the conda environment called `gwasphere`, containing R, python and all required packages.
 
 > On some clusters, creating the Conda environment may take hours. To significantly speed up the process, consider using Mamba instead of Conda.
 
@@ -46,7 +46,7 @@ $HOME/gwasphere_tools/versions.txt
 
 To update any tool or reference file, replace it in `$HOME/gwasphere_tools/`.
 
-**nf-gwas:** v1.0.11 (auto-downloaded by Nextflow at first run from [github.com/genepi/gwas-regenie](https://github.com/genepi/gwas-regenie))
+**nf-gwas:** v1.0.11 (automatically downloaded by Nextflow from [github.com/genepi/gwas-regenie](https://github.com/genepi/gwas-regenie) during the first execution)
 
 ---
 
