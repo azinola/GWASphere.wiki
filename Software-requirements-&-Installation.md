@@ -19,11 +19,11 @@ cd gwasphere
 
 ### 2. Create the conda environment
 
-This step will generate the conda environment called gwasphere, with R, python and all required packages:
-
 ```bash
 conda env create -f environment.yml
 ```
+
+This step will generate the conda environment called `gwasphere`, with R, python and all required packages.
 
 > On some clusters, creating the Conda environment may take hours. To significantly speed up the process, consider using Mamba instead of Conda.
 
@@ -34,7 +34,7 @@ singularity pull gwasphere_tools.sif docker://ghcr.io/euracbiomedicalresearch/gw
 singularity exec gwasphere_tools.sif cp -r /gwasphere_tools $HOME/
 ```
 
-This step creates a directory `$HOME/gwasphere_tools/` and downloads MAGNA, SnpEff, GWAS Catalog and reference files.
+This step creates the directory `$HOME/gwasphere_tools/` and downloads MAGMA, SnpEff, GWAS Catalog and reference files.
 
 #### Bundled tool versions
 
