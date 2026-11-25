@@ -16,3 +16,21 @@ For this tutorial, the following parameters have been selected:
 * Phenotype: BMI, HDL and DBP
 
 > **Recomendation**: We recommend selecting at least three phenotype variables to ensure a more comprehensive tutorial experience.
+
+## Download the dataset:
+
+Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
+
+After, run the following commands that will create a directory called `vcf/` inside `tutorial/`, where all VCF will be downloaded and stored:
+
+```bash
+mkdir tutorial/vcf/
+cd tutorial/vcf/
+sftp -o "BatchMode=no" -b  synthetic_EUR_N10000_sftp.txt sftp2372@sftp.gm.eurac.edu
+```
+
+> The file `synthetic_EUR_N10000_sftp.txt` represents the population (EUR) and sample size (10.000) selected, so if you chose different parameters, modify the script accordingly.
+
+
+
+
