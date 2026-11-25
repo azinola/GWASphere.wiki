@@ -3,6 +3,7 @@ Welcome to the GWASphere wiki!
 
 **GWASphere** is a unified, fully automated and privacy-first platform for end-to-end GWAS analysis. Easy setup, one-click execution and interactive results exploration.
 
+Graphical visualization of the GWASphere workflow:
 ![GWASphere workflow](https://github.com/EuracBiomedicalResearch/GWASphere/blob/main/master/www/gwasphere_workflow.png)
 
 ---
@@ -197,7 +198,9 @@ FID    IID    age   sex   PC1       PC2       PC3
 
 ---
 
-## Launch the anlaysis
+## Launch the analysis
+
+To launch the analysis, submit the `run.sh` script in the directory `master/`:
 
 ```bash
 sbatch master/run.sh
@@ -218,7 +221,7 @@ Open **http://localhost:3838** in your browser.
 ---
 ## Tutorial GWASphere analysis
 
-###Generate the dataset:
+### Generate the dataset:
 
 If you do not have a dataset available, you can generate and download a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
 
@@ -237,7 +240,7 @@ For this tutorial, the following parameters have been selected:
 
 > **Recomendation**: We recommend selecting at least three phenotype variables to ensure a more comprehensive tutorial experience.
 
-## Download the dataset:
+### Download the dataset:
 
 Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
 
@@ -263,7 +266,7 @@ sha256sum -c synthetic_EUR_N10000_SHA256SUMS.txt
 
 If the files have been downloaded successfully and their contents match the expected checksums, the command will return OK for each file.
 
-## Download the phenotype:
+### Download the phenotype:
 
 For each selected phenotype, navigate to the `Phenotypes` section and click on `Download phenotype` to download the corresponding phenotype file.
 Save the downloaded file in the `tutorial/` directory.
