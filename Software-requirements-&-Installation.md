@@ -59,9 +59,9 @@ Optionally, it is possible to download and configure a local LLM using [Ollama](
 sbatch setup_ollama.sh
 ```
 
-**Note**: The use of a GPU is strongly recommended to ensure reasonable report generation times. Running the model on a CPU is also possible, but the generation process may take considerably longer, depending on the model size and available hardware.
+>**Note**: The use of a GPU is strongly recommended to ensure reasonable report generation times. Running the model on a CPU is also possible, but the generation process may take considerably longer, depending on the model size and available hardware.
 
-**Warning**: AI-generated reports should always be reviewed carefully. LLMs can produce inaccurate information, misleading interpretations, or hallucinations. Therefore, AI-generated results should not be considered fully reliable without human verification.
+>**Warning**: AI-generated reports should always be reviewed carefully. LLMs can produce inaccurate information, misleading interpretations, or hallucinations. Therefore, AI-generated results should not be considered fully reliable without human verification.
 
 ### 5. Configure the launch script
 
