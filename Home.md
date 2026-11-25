@@ -3,6 +3,16 @@ Welcome to the GWASphere wiki!
 
 **GWASphere** is a unified, fully automated and privacy-first platform for end-to-end GWAS analysis. Easy setup, one-click execution and interactive results exploration.
 
+---
+# Table of contents:
+
+1. [Home](Home)
+2. [Software requirements & Installation](Software-requirements-&-Installation)
+3. [How to run GWASphere](How-to-run-GWASphere)
+4. [Illustrated pipeline overview](Illustrated-pipeline-overview)
+5. [Demo](Demo)
+
+---
 ## What inspired GWASphere?
 
 Genome-Wide Association Studies (GWAS) are powerful tools for identifying genetic variants associated with complex traits and diseases. However, performing a complete GWAS analysis is often a **complex** and **time-consuming process**, requiring multiple tools, dependencies, computational resources, and considerable technical expertise.
