@@ -3,15 +3,16 @@ Welcome to the GWASphere wiki!
 
 **GWASphere** is a unified, fully automated and privacy-first platform for end-to-end GWAS analysis. Easy setup, one-click execution and interactive results exploration.
 
+![GWASphere workflow](https://github.com/EuracBiomedicalResearch/GWASphere/blob/main/master/www/gwasphere_workflow.png)
+
 ---
 # Table of contents:
 
 1. [Introduction](#What-inspired-GWASphere?)
-2. [Software requirements](#Software-requirements-&-Installation)
+2. [Software requirements](#Pre-requisites)
 3. [Installation](#Installation)
-3. [How to run GWASphere](#How-to-run-GWASphere)
-4. [Illustrated pipeline overview](#Illustrated-pipeline-overview)
-5. [Demo](#Demo)
+4. [How to run GWASphere](#Input-data-format)
+5. [Demo](#Tutorial-GWASphere-analysis)
 
 ---
 ## What inspired GWASphere?
@@ -38,7 +39,7 @@ Finally, GWASphere was designed **privacy-first**: all analyses and data process
 
 Are you new to GWASphere and interested in trying it out? 
 
-You can start by checking the [software requirements](Software-requirements-&-Installation) and the [installation](Software-requirements-&-Installation) Pages.
+You can start by checking the [software requirements](#Pre-requisites) and the [installation](#Installation) Pages.
 
 After that, you can read the documentation on [how to run GWASphere](How-to-run-GWASphere) and look at the [illustrated pipeline](Illustrated-pipeline-overview).
 
@@ -53,6 +54,7 @@ To perform the analysis, GWASphere needs:
 - **[Singularity](https://docs.sylabs.io/guides/latest/user-guide/)** (to download the tools image)
 - **[Java 21+](https://www.java.com/en/download/)** and **[Nextflow](https://www.nextflow.io/docs/latest/install.html)**
 
+---
 ## Installation:
 
 ### 1. Clone the repository
@@ -140,5 +142,134 @@ export NEXTFLOW_BIN="/path/to/nextflow"
 
 > **Port:** If you change `PORT`, update the SSH tunnel command accordingly.
 
-You're all set! Head over to the [Tutorial](Demo) to see GWASphere in action and learn how to run your first analysis!
+You're all set! Head over to the [Tutorial](#Tutorial-GWASphere-analysis) to see GWASphere in action and learn how to run your first analysis!
+
+---
+## Input data format
+
+### Genotype files
+
+GWASphere / nf-gwas requires two sets of genotype files:
+
+| Parameter | Format | Description |
+|-----------|--------|-------------|
+| `genotypes_prediction` | PLINK `.bed/.bim/.fam` (single merged file) | Array genotypes — used by REGENIE step 1 to fit the null model |
+| `genotypes_association` | VCF (`.vcf.gz`) or BGEN (`.bgen`) per chromosome | Imputed genotypes — used by REGENIE step 2 for association testing |
+
+**Example:**
+```
+/path/to/array_genotypes.bed
+/path/to/array_genotypes.bim
+/path/to/aarray_genotypes.fam
+
+/path/to/imputed_chr1.vcf.gz
+/path/to/imputed_chr2.vcf.gz
+...
+/path/to/imputed_chr22.vcf.gz
+```
+
+The `gwasphere/tutorial` directory contains two scripts, `change_plink_files.sh` and `change_pheno.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](#Tutorial-GWASphere-analysis).
+
+### Phenotype file
+
+Tab- or space-separated, with a header. The first two columns must be `FID` and `IID` (matching the genotype `.fam` file), followed by one column per trait. Missing values should be coded as `NA`.
+
+
+```
+FID    IID    bmi     height  sbp
+1001   1001   24.5    172.3   120
+1002   1002   NA      165.1   118
+1003   1003   27.1    180.0   135
+```
+
+### Covariate file
+
+Same format as the phenotype file — `FID`, `IID`, then one column per covariate.
+
+```
+FID    IID    age   sex   PC1       PC2       PC3
+1001   1001   45    1     0.0023   -0.0011    0.0005
+1002   1002   52    2    -0.0014    0.0032   -0.0009
+1003   1003   38    1     0.0041    0.0017    0.0012
+```
+
+> **Tip:** `FID` and `IID` can be the same value if you do not use family structure. 
+
+---
+
+## Launch the anlaysis
+
+```bash
+sbatch master/run.sh
+```
+
+Then open an SSH tunnel from your local machine:
+
+```bash
+# Find the compute node
+squeue -u $USER
+
+# Open tunnel
+ssh -L 3838:COMPUTE_NODE:3838 username@login_node
+```
+
+Open **http://localhost:3838** in your browser.
+
+---
+## Tutorial GWASphere analysis
+
+###Generate the dataset:
+
+If you do not have a dataset available, you can generate and download a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
+
+The portal allows you to customize your dataset by selecting:
+
+| Trait | |
+|---------|---------|
+| **Population** | EUR, EAS, CSA, AFR, AM|
+| **Sample size** | from 1.000 up to 2.000.000 |
+| **Phenotype** | Height, BMI, HDL cholesterol, Diastolic Blood Pressure (DBP), Triglyceride levels, Body weight, Heart rate, Alcohol consumption, HbA1c and Lymphocyte count |
+
+For this tutorial, the following parameters have been selected:
+* Population: EUR
+* Sample size: 10.000
+* Phenotype: BMI, HDL and DBP
+
+> **Recomendation**: We recommend selecting at least three phenotype variables to ensure a more comprehensive tutorial experience.
+
+## Download the dataset:
+
+Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
+
+After, run the following commands that will create a directory called `vcf/` inside `tutorial/`, where all VCF will be downloaded and stored:
+
+```bash
+mkdir tutorial/vcf/
+cd tutorial/vcf/
+sftp -o "BatchMode=no" -b  synthetic_EUR_N10000_sftp.txt sftp2372@sftp.gm.eurac.edu
+```
+
+> The file `synthetic_EUR_N10000_sftp.txt` represents the population (EUR) and sample size (10.000) selected, so if you chose different parameters, modify the script accordingly.
+
+### Verify the integrity:
+
+To verify that the VCF files have been downloaded correctly and are not corrupted, also download the SHA-256 checksum file (`Download HSA-256 checksum`) and place it in the same directory as the VCF files (`tutorial/vcf/`).
+
+Then, run the following command from that directory:
+
+```bash
+sha256sum -c synthetic_EUR_N10000_SHA256SUMS.txt
+```
+
+If the files have been downloaded successfully and their contents match the expected checksums, the command will return OK for each file.
+
+## Download the phenotype:
+
+For each selected phenotype, navigate to the `Phenotypes` section and click on `Download phenotype` to download the corresponding phenotype file.
+Save the downloaded file in the `tutorial/` directory.
+
+At the end you should have three files:
+* syn_rel1_chr.pheno2 (phenotype BMI)
+* syn_rel1_chr.pheno3 (phenotype HDL cholesterol)
+* syn_rel1_chr.pheno4 (phenotype Diastolic Blood Pressure (DBP))
 
