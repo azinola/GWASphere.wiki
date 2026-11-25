@@ -1,1 +1,1 @@
-![GWASphere workflow](https://github.com/azinola/GWASphere/master/www/gwasphere_workflow.png)
+![GWASphere workflow](https://github.com/EuracBiomedicalResearch/GWASphere/blob/main/master/www/gwasphere_workflow.png)
