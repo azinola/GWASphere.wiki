@@ -34,7 +34,7 @@ singularity pull gwasphere_tools.sif docker://ghcr.io/euracbiomedicalresearch/gw
 singularity exec gwasphere_tools.sif cp -r /gwasphere_tools $HOME/
 ```
 
-From inside the directory `gwasphere/`, thi step creates a directory `gwasphere_tools/` and downloads MAGNA, SnpEff, GWAS Catalog and reference files.
+This step creates a directory `$HOME/gwasphere_tools/` and downloads MAGNA, SnpEff, GWAS Catalog and reference files.
 
 #### Bundled tool versions
 
