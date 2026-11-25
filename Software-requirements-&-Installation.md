@@ -2,9 +2,9 @@
 
 To perform the analysis, GWASphere needs:
 
-- **Conda** (Miniconda or Anaconda)
-- **Singularity** (to download the tools image)
-- **Java 21+** and **Nextflow** → [install](https://www.nextflow.io/docs/latest/install.html)
+- **[Conda](https://www.anaconda.com/download)** (Miniconda or Anaconda)
+- **[Singularity](https://docs.sylabs.io/guides/latest/user-guide/)** (to download the tools image)
+- **[Java 21+](https://www.java.com/en/download/)** and **[Nextflow](https://www.nextflow.io/docs/latest/install.html)**
 
 ## Installation:
 
