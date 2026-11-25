@@ -1,1 +1,1 @@
-[GWASphere workflow](master/www/gwasphere_workflow.png)
+![GWASphere workflow](main/master/www/gwasphere_workflow.png)
