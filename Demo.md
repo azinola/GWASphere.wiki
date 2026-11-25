@@ -10,6 +10,7 @@ The portal allows you to customize your dataset by selecting:
 For this tutorial, the following parameters have been selected:
 
 | Population | EUR |
+|---------|---------|
 | Sample size | 10000 |
 | Phenotype | BMI, HDL and DBP |
 
