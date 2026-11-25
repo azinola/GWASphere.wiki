@@ -92,3 +92,5 @@ export NEXTFLOW_BIN="/path/to/nextflow"
 > All other paths default to `$HOME/gwasphere_tools` — no changes needed if you followed the setup steps above.
 
 > **Port:** If you change `PORT`, update the SSH tunnel command accordingly.
+
+You're all set! Head over to the [Tutorial](Demo) to see GWASphere in action and learn how to run your first analysis!
