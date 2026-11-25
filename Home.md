@@ -18,7 +18,7 @@ GWASphere combines three modules in a single Shiny interface:
 Are you new to GWASphere and interested in trying it out? 
 You can start by checking the [software requirements](Software-requirements-&-Installation) and the [installation](Software-requirements-&-Installation) Pages.
 
-After that, you can read the documentation on (How to run GWASphere)[How-to-run-GWASphere] and look at the (Illustrated pipeline)[Illustrated-pipeline-overview].
+After that, you can read the documentation on (how to run GWASphere)[How-to-run-GWASphere] and look at the (illustrated pipeline)[Illustrated-pipeline-overview].
 
 Finally, if you want to try GWASphere on a synthetic dataset, you can follow the (Step-by-Step tutorial)[Demo], generating the dataset in [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
 
