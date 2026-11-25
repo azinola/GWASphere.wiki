@@ -21,7 +21,7 @@ GWASphere / nf-gwas requires two sets of genotype files:
 /path/to/imputed_chr22.vcf.gz
 ```
 
-In the Tutorial section can be found also scripts that generate the file format used by REGENIE.
+The `gwasphere/tutorial` directory contains two scripts, `change_plink_files.sh` and `change_pheno.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](Demo).
 
 ### Phenotype file
 
