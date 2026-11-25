@@ -25,16 +25,16 @@ This step will generate the conda environment called gwasphere, with R, python a
 conda env create -f environment.yml
 ```
 
-On some clusters the process may take up to hours to generate the conda environment, so consider using mamba instead of conda.
+> On some clusters, creating the Conda environment may take hours. To significantly speed up the process, consider using Mamba instead of Conda.
 
 ### 3. Download reference tools
-
-From inside the directory gwasphere, create a directory in `$HOME` called `gwasphere_tools/` and Download MAGNA, SnpEff, GWAS Catalog and reference files.
 
 ```bash
 singularity pull gwasphere_tools.sif docker://ghcr.io/euracbiomedicalresearch/gwasphere-tools:latest
 singularity exec gwasphere_tools.sif cp -r /gwasphere_tools $HOME/
 ```
+
+From inside the directory `gwasphere/`, thi step creates a directory `gwasphere_tools/` and downloads MAGNA, SnpEff, GWAS Catalog and reference files.
 
 #### Bundled tool versions
 
@@ -61,7 +61,7 @@ sbatch setup_ollama.sh
 
 >**Note**: The use of a GPU is strongly recommended to ensure reasonable report generation times. Running the model on a CPU is also possible, but the generation process may take considerably longer, depending on the model size and available hardware.
 
->**Warning**: AI-generated reports should always be reviewed carefully. LLMs can produce inaccurate information, misleading interpretations, or hallucinations. Therefore, AI-generated results should not be considered fully reliable without human verification.
+>**Warning**: AI-generated reports should always be reviewed carefully. LLMs can hallucinate, therefore, AI-generated results should **not** be considered fully reliable without human verification.
 
 ### 5. Configure the launch script
 
