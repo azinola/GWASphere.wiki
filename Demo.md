@@ -1,6 +1,6 @@
 ## Dataset generation:
 
-If you do not have a dataset available, you can generate and download a synthetic dataset using the Synthetic Genomics Portal.
+If you do not have a dataset available, you can generate and download a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
 
 The portal allows you to customize your dataset by selecting:
 
