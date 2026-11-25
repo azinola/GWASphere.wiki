@@ -36,7 +36,7 @@ singularity pull gwasphere_tools.sif docker://ghcr.io/euracbiomedicalresearch/gw
 singularity exec gwasphere_tools.sif cp -r /gwasphere_tools $HOME/
 ```
 
-### Bundled tool versions
+#### Bundled tool versions
 
 Tool and reference database versions are recorded in:
 
