@@ -31,5 +31,5 @@ You can start by checking the [software requirements](Software-requirements-&-In
 
 After that, you can read the documentation on [how to run GWASphere](How-to-run-GWASphere) and look at the [illustrated pipeline](Illustrated-pipeline-overview).
 
-Finally, if you want to try GWASphere on a synthetic dataset, you can follow the [Step-by-Step tutorial](Demo) and generate a synthetic dataset from [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
+Finally, if you want to try GWASphere on a synthetic dataset, you can generate the it using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/) and follow the [Step-by-Step tutorial](Demo).
 
