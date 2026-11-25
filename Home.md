@@ -3,7 +3,7 @@ Welcome to the GWASphere wiki!
 
 **GWASphere** is a unified, fully automated and privacy-first platform for end-to-end GWAS analysis. Easy setup, one-click execution and interactive results exploration.
 
-Graphical visualization of the GWASphere workflow:
+## Graphical visualization of the GWASphere workflow:
 ![GWASphere workflow](https://github.com/EuracBiomedicalResearch/GWASphere/blob/main/master/www/gwasphere_workflow.png)
 
 ---
@@ -13,7 +13,7 @@ Graphical visualization of the GWASphere workflow:
 2. [Software requirements](#Pre-requisites)
 3. [Installation](#Installation)
 4. [How to run GWASphere](#Input-data-format)
-5. [Demo](#Tutorial-GWASphere-analysis)
+5. [Tutorial](#Tutorial-GWASphere-analysis)
 
 ---
 ## What inspired GWASphere?
@@ -42,9 +42,9 @@ Are you new to GWASphere and interested in trying it out?
 
 You can start by checking the [software requirements](#Pre-requisites) and the [installation](#Installation) Pages.
 
-After that, you can read the documentation on [how to run GWASphere](How-to-run-GWASphere) and look at the [illustrated pipeline](Illustrated-pipeline-overview).
+After that, you can read the documentation on [how to run GWASphere](#Input-data-format) and look at the [illustrated pipeline](#Graphical-visualization-of-the-GWASphere-workflow).
 
-Finally, if you want to test GWASphere, you can generate a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/) and follow the [Step-by-Step tutorial](Demo).
+Finally, if you want to test GWASphere, you can generate a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/) and follow the [Step-by-Step tutorial](#Tutorial-GWASphere-analysis).
 
 ---
 ## Pre-requisites:
