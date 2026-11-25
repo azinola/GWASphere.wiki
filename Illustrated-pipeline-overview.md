@@ -1,1 +1,1 @@
-![GWASphere workflow](git@github.com:azinola/GWASphere.git/master/www/gwasphere_workflow.png)
+![GWASphere workflow](https://github.com/azinola/GWASphere/master/www/gwasphere_workflow.png)
