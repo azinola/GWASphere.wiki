@@ -1,6 +1,6 @@
 GWASphere documentation:
-1. [Home](Home)
-2. [Software requirements & Installation](Software-requirements-&-Installation)
-3. [How to run GWASphere](How-to-run-GWASphere)
-4. [Illustrated pipeline overview](Illustrated-pipeline-overview)
-5. [Demo](Demo)
+1. [Introduction](#What-inspired-GWASphere?)
+2. [Software requirements](#Pre-requisites)
+3. [Installation](#Installation)
+4. [How to run GWASphere](#Input-data-format)
+5. [Demo](#Tutorial-GWASphere-analysis)
