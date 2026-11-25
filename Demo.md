@@ -31,6 +31,28 @@ sftp -o "BatchMode=no" -b  synthetic_EUR_N10000_sftp.txt sftp2372@sftp.gm.eurac.
 
 > The file `synthetic_EUR_N10000_sftp.txt` represents the population (EUR) and sample size (10.000) selected, so if you chose different parameters, modify the script accordingly.
 
+### Verify the integrity:
+
+To verify that the VCF files have been downloaded correctly and are not corrupted, also download the SHA-256 checksum file (`Download HSA-256 checksum`) and place it in the same directory as the VCF files (`tutorial/vcf/`).
+
+Then, run the following command from that directory:
+
+```bash
+sha256sum -c synthetic_EUR_N10000_SHA256SUMS.txt
+```
+
+If the files have been downloaded successfully and their contents match the expected checksums, the command will return OK for each file.
+
+## Download the phenotype:
+
+For each selected phenotype, navigate to the `Phenotypes` section and click on `Download phenotype` to download the corresponding phenotype file.
+Save the downloaded file in the `tutorial/` directory.
+
+At the end you should have three files:
+* syn_rel1_chr.pheno2 (phenotype BMI)
+* syn_rel1_chr.pheno3 (phenotype HDL cholesterol)
+* syn_rel1_chr.pheno4 (phenotype Diastolic Blood Pressure (DBP))
+
 
 
 
