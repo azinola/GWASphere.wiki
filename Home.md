@@ -169,7 +169,7 @@ GWASphere / nf-gwas requires two sets of genotype files:
 /path/to/imputed_chr22.vcf.gz
 ```
 
-The `gwasphere/tutorial` directory contains two scripts, `change_plink_files.sh` and `change_pheno.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](#Tutorial-GWASphere-analysis).
+The `gwasphere/tutorial` directory contains two scripts, `create_plink_files.sh` and `create_pheno_regenie.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](#Tutorial-GWASphere-analysis).
 
 ### Phenotype file
 
@@ -275,4 +275,101 @@ At the end you should have three files:
 * syn_rel1_chr.pheno2 (phenotype BMI)
 * syn_rel1_chr.pheno3 (phenotype HDL cholesterol)
 * syn_rel1_chr.pheno4 (phenotype Diastolic Blood Pressure (DBP))
+
+### Generate the PLINK files:
+
+To generate the PLINK files, you **must** modify this part of the script create_plink_files.sh:
+
+```
+#SBATCH --partition=YOUR_PARTITION
+```
+
+After submit the job:
+
+```bash
+sbatch create_plink_files.sh
+```
+
+## Generate the phenotype file:
+
+To generate the phenotype file in a format recognized be REGENIE, execute the script create_pheno_regenie.sh:
+
+```bash
+bash create_pheno_regenie.sh
+```
+
+This step will generate a file called `phenotype.txt` present in `gwasphere/`.
+
+### Launch interface:
+
+To launch the web interface, submit the script `gwasphere/master/run.sh`:
+
+```bash
+sbatch ../master/run.sh
+```
+
+This will start the job, to access the web portal, perform the tunneling by identifying the node on which the job is running:
+
+```bash
+squeue -u $USER
+```
+
+And perform the tunneling on your local machine:
+
+```bash
+ssh -L 3838:COMPUTE_NODE:3838 username@login_node
+```
+
+At this point, open **http://localhost:3838** in your browser.
+
+## Set the parameters for the analysis
+
+### Section General
+When you access the web interface, in the section `General` specify:
+* Output directory: set the path and name of the output directory (`/path/to/gwasphere/tutorial/`)
+* Project name: write the name of the project (default my_project)
+* Partition: specify the name of the partition on which the job will run
+* Association build: Specify the genome reference you want to use (in this tutorial we will use hg38)
+
+### Section Genotypes specify
+
+For this section, we need to download the rsID file for annotation. In the directory `gwasphere/tutorial/` run the following command:
+
+```bash
+wget https://resources.pheweb.org/rsids-v154-hg38.tsv.gz -O rsids-v154-hg38.tsv.gz
+echo -e "CHROM	POS	RSID	REF	ALT" | bgzip -c > rsids-v154-hg38.index.gz
+zcat rsids-v154-hg38.tsv.gz | bgzip -c >> rsids-v154-hg38.index.gz
+tabix -s1 -b2 -e2 -S1 rsids-v154-hg38.index.gz
+```
+
+This will produce the final file `rsids-v154-hg38.index.gz` which is the annotation file used for the GWAS analysis.
+
+> For this tutorial we will use version hg38, but if you prefer, you can modify and use hg19
+
+Then, specify these parameters:
+
+* Array genotypes: where the single-merged PLINK files are stored (`/path/to/gwasphere/tutorial/plink/syn_rel1_all{.bed,.bim,.fam}`)
+* Imputed genotypes: where the VCF for each chromosome are stored (`/path/to/gwasphere/tutorial/vcf/sym_rell_chr-*.vcf.gz`)
+* rsID file for annotation: path where the file rsids format .index.gz was stored (`/path/to/gwasphere/tutorial/rsids-v154-hg38.index.gz`)
+
+### Section Phenotypes & Covariates
+
+In this section you will need to check `Use existing path` and specify the path to the file containing the phenotype (`/path/to/gwasphere/tutorial/phenotype.txt`).
+
+Then in the section `List of phenotypes`, select all the phenotypes downloaded (for this tutorial: BMI, HDL, DBP).
+
+Then to check if all files are correct, select `Validate inputs`, if all the file paths were correct, it will produce a summary of the analysis, reporting:
+* Genotypes: How many individuals there are (in this case 10.000)
+* Phenotypes: how many phenotype are present (in this case 10.000 because each individual has an associated phenotype)
+* Final N for analysis: final sample number for the analysis (in this case 10.000).
+
+After, you are ready to submit your first GWASphere analysis, press the `Run pipeline` green button and you are set, the pipeline will launch the analysis on your cluster!
+
+To see your job running on the cluster, search for the NAME my_project when doing:
+
+```bash
+squeue -u $USER
+```
+
+> It may take up to 5 minutes to appear the job on the cluster, so if after pressing the button Run pipeline, you do not see a green pop-up confirming the jobID, wait before submitting another job.
 
