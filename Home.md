@@ -290,7 +290,7 @@ After submit the job:
 sbatch create_plink_files.sh
 ```
 
-## Generate the phenotype file:
+### Generate the phenotype file:
 
 To generate the phenotype file in a format recognized be REGENIE, execute the script create_pheno_regenie.sh:
 
@@ -322,16 +322,16 @@ ssh -L 3838:COMPUTE_NODE:3838 username@login_node
 
 At this point, open **http://localhost:3838** in your browser.
 
-## Set the parameters for the analysis
+### Set the parameters for the analysis
 
-### Section General
+#### Section General
 When you access the web interface, in the section `General` specify:
 * Output directory: set the path and name of the output directory (`/path/to/gwasphere/tutorial/`)
 * Project name: write the name of the project (default my_project)
 * Partition: specify the name of the partition on which the job will run
 * Association build: Specify the genome reference you want to use (in this tutorial we will use hg38)
 
-### Section Genotypes specify
+#### Section Genotypes specify
 
 For this section, we need to download the rsID file for annotation. In the directory `gwasphere/tutorial/` run the following command:
 
@@ -352,7 +352,7 @@ Then, specify these parameters:
 * Imputed genotypes: where the VCF for each chromosome are stored (`/path/to/gwasphere/tutorial/vcf/sym_rell_chr-*.vcf.gz`)
 * rsID file for annotation: path where the file rsids format .index.gz was stored (`/path/to/gwasphere/tutorial/rsids-v154-hg38.index.gz`)
 
-### Section Phenotypes & Covariates
+#### Section Phenotypes & Covariates
 
 In this section you will need to check `Use existing path` and specify the path to the file containing the phenotype (`/path/to/gwasphere/tutorial/phenotype.txt`).
 
