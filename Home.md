@@ -330,6 +330,7 @@ When you access the web interface, in the section `General` specify:
 * Project name: write the name of the project (default my_project)
 * Partition: specify the name of the partition on which the job will run
 * Association build: Specify the genome reference you want to use (in this tutorial we will use hg38)
+> Tip: if you insert your email, you will receive (by default) an email when the job starts, fails or ends (you can change it by choosing the specific parameters)
 
 #### Section Genotypes specify
 
@@ -372,4 +373,11 @@ squeue -u $USER
 ```
 
 > It may take up to 5 minutes to appear the job on the cluster, so if after pressing the button Run pipeline, you do not see a green pop-up confirming the jobID, wait before submitting another job.
+
+### Post-GWAS analysis:
+
+When the analysis is complete, if you have selected the option, you will receive an email reporting the job as COMPLETED.
+
+To perform the post-GWAS analysis, select the Run post-GWAS analysis tab on the [***localhost***](http://localhost:3838/).
+
 
