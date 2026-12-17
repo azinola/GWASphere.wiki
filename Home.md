@@ -236,19 +236,19 @@ The portal allows you to customize your dataset by selecting:
 For this tutorial, the following parameters have been selected:
 * Population: EUR
 * Sample size: 10.000
-* Phenotype: BMI, HDL and DBP
+* Phenotype: Height, BMI and Triglyceride levels
 
 > **Recomendation**: We recommend selecting at least three phenotype variables to ensure a more comprehensive tutorial experience.
 
 ### Download the dataset:
 
-Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
+Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial-EUR/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
 
-After, run the following commands that will create a directory called `vcf/` inside `tutorial/`, where all VCF will be downloaded and stored:
+After, run the following commands that will create a directory called `vcf/` inside `tutorial-EUR/`, where all VCF will be downloaded and stored:
 
 ```bash
-mkdir tutorial/vcf/
-cd tutorial/vcf/
+mkdir tutorial-EUR/vcf/
+cd tutorial-EUR/vcf/
 sftp -o "BatchMode=no" -b  synthetic_EUR_N10000_sftp.txt sftp2372@sftp.gm.eurac.edu
 ```
 
@@ -272,9 +272,9 @@ For each selected phenotype, navigate to the `Phenotypes` section and click on `
 Save the downloaded file in the `tutorial/` directory.
 
 At the end you should have three files:
+* syn_rel1_chr.pheno1 (phenotype Height)
 * syn_rel1_chr.pheno2 (phenotype BMI)
-* syn_rel1_chr.pheno3 (phenotype HDL cholesterol)
-* syn_rel1_chr.pheno4 (phenotype Diastolic Blood Pressure (DBP))
+* syn_rel1_chr.pheno5 (phenotype Triglyceride levels)
 
 ### Generate the PLINK files:
 
@@ -326,7 +326,7 @@ At this point, open **http://localhost:3838** in your browser.
 
 #### Section General
 When you access the web interface, in the section `General` specify:
-* Output directory: set the path and name of the output directory (`/path/to/gwasphere/tutorial/`)
+* Output directory: set the path and name of the output directory (`/path/to/gwasphere/tutorial-EUR/output-gwas`)
 * Project name: write the name of the project (default my_project)
 * Partition: specify the name of the partition on which the job will run
 * Association build: Specify the genome reference you want to use (in this tutorial we will use hg38)
@@ -334,7 +334,7 @@ When you access the web interface, in the section `General` specify:
 
 #### Section Genotypes specify
 
-For this section, we need to download the rsID file for annotation. In the directory `gwasphere/tutorial/` run the following command:
+For this section, we need to download the rsID file for annotation. In the directory `gwasphere/tutorial-EUR/` run the following command:
 
 ```bash
 wget https://resources.pheweb.org/rsids-v154-hg38.tsv.gz -O rsids-v154-hg38.tsv.gz
@@ -349,13 +349,13 @@ This will produce the final file `rsids-v154-hg38.index.gz` which is the annotat
 
 Then, specify these parameters:
 
-* Array genotypes: where the single-merged PLINK files are stored (`/path/to/gwasphere/tutorial/plink/syn_rel1_all{.bed,.bim,.fam}`)
-* Imputed genotypes: where the VCF for each chromosome are stored (`/path/to/gwasphere/tutorial/vcf/sym_rell_chr-*.vcf.gz`)
-* rsID file for annotation: path where the file rsids format .index.gz was stored (`/path/to/gwasphere/tutorial/rsids-v154-hg38.index.gz`)
+* Array genotypes: where the single-merged PLINK files are stored (`/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all{.bed,.bim,.fam}`)
+* Imputed genotypes: where the VCF for each chromosome are stored (`/path/to/gwasphere/tutorial-EUR/vcf/sym_rell_chr-*.vcf.gz`)
+* rsID file for annotation: path where the file rsids format .index.gz was stored (`/path/to/gwasphere/tutorial-EUR/rsids-v154-hg38.index.gz`)
 
 #### Section Phenotypes & Covariates
 
-In this section you will need to check `Use existing path` and specify the path to the file containing the phenotype (`/path/to/gwasphere/tutorial/phenotype.txt`).
+In this section you will need to check `Use existing path` and specify the path to the file containing the phenotype (`/path/to/gwasphere/tutorial-EUR/phenotype.txt`).
 
 Then in the section `List of phenotypes`, select all the phenotypes downloaded (for this tutorial: BMI, HDL, DBP).
 
@@ -378,6 +378,19 @@ squeue -u $USER
 
 When the analysis is complete, if you have selected the option, you will receive an email reporting the job as COMPLETED.
 
-To perform the post-GWAS analysis, select the Run post-GWAS analysis tab on the [***localhost***](http://localhost:3838/).
+To perform the post-GWAS analysis, select the Run post-GWAS analysis tab on the [***localhost***](http://localhost:3838/) and indicate:
+
+Regenie results directory: `/path/to/gwasphere/tutorial-EUR/output-gwas`
+Post GWAS output directory: `/path/to/gwasphere/tutorial-EUR/output-post-gwas`
+PLINK reference file prefix: `/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all`
+
+Set on `Run MAGMA` and `Run Novelty/GWAS Catalog + PubMed`, validate the parameters and start the post-GWAS analysis!
+
+> Note: when providing multiple traits, the interface accepts different file formats (.csv, .tsv, .xlsx and .txt), these files must contain at least two columns named EFO_ID (the EFO_ID of the trait) and trait (is the name of the regenie.gz file), otherwise the analysis will fail.
+
+> Tip: during the validation step there are three possible colours: 
+*<span style="display:inline-block; width:12px; height:12px; background-color:#155724; border:1px solid #000;"></span> The input is valid
+*<span style="display:inline-block; width:12px; height:12px; background-color:#856404; border:1px solid #000;"></span> The input is valid, but the output may already be present (for example the post-GWAS was already run and the output directory is present)
+*<span style="display:inline-block; width:12px; height:12px; background-color:#721c24; border:1px solid #000;"></span> The input is invalid and the analysis will fail
 
 
