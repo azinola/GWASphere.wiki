@@ -389,10 +389,11 @@ Set on `Run MAGMA` and `Run Novelty/GWAS Catalog + PubMed`, validate the paramet
 > Note: when providing multiple traits, the interface accepts different file formats (.csv, .tsv, .xlsx and .txt), these files must contain at least two columns named EFO_ID (the EFO_ID of the trait) and trait (is the name of the regenie.gz file), otherwise the analysis will fail.
 
 > Tip: during the validation step there are three possible colors: 
->* <span style="display:inline-block; width:12px; height:12px; background-color:red;"></span> The input is invalid
->* <span style="color: green;">🟩</span> The input is valid
->* <span style="color: red;">🟥</span> The input is invalid and the analysis will fail
->* <span style="color: yellow;">🟧</span> The input is valid, but the output may already be present (for example the post-GWAS was already run and the output directory is present)
+>* 🟢 The input is valid
+>* 🔴 The input is invalid and the analysis will fail
+>* 🟡 The input is valid, but the output may already be present (for example the post-GWAS was already run and the output directory is present)
+
+When the analysis is completed, we can move to the "Explore the results" section, where by inserting the path of where the output were saved (`/path/to/gwasphere/tutorial-EUR/output-gwas`) it is possible to visualize the results
 
 
 
