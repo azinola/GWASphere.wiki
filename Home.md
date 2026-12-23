@@ -53,7 +53,7 @@ GWASphere runs entirely on your own computing infrastructure: genotypes, phenoty
 - the trait name;
 - the rsIDs of the lead SNPs.
 
-No individual-level data and no summary statistics are sent. If your results are confidential (e.g. unpublished, or covered by a data access agreement), disable this option.
+No individual-level data and no summary statistics are sent.
 
 Software, containers and reference files (nf-gwas, the rsID file, the GWAS Catalog, MSigDB, GTEx, the Ollama model) are downloaded from the internet during installation or at the first run: these are downloads only, no data is uploaded.
 
