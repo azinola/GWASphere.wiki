@@ -75,6 +75,7 @@ conda env create -f environment.yml
 
 This step will generate the conda environment called `gwasphere`, containing R, python and all required packages.
 
+> [!NOTE]
 > On some clusters, creating the Conda environment may take hours. To significantly speed up the process, consider using Mamba instead of Conda.
 
 ### 3. Download reference tools
@@ -109,9 +110,11 @@ Optionally, it is possible to download and configure a local LLM using [Ollama](
 sbatch setup_ollama.sh
 ```
 
->**Note**: The use of a GPU is strongly recommended to ensure reasonable report generation times. Running the model on a CPU is also possible, but the generation process may take considerably longer, depending on the model size and available hardware.
+> [!NOTE]
+> The use of a GPU is strongly recommended to ensure reasonable report generation times. Running the model on a CPU is also possible, but the generation process may take considerably longer, depending on the model size and available hardware.
 
->**Warning**: AI-generated reports should always be reviewed carefully. LLMs can hallucinate, therefore, AI-generated results should **not** be considered fully reliable without human verification.
+> [!IMPORTANT]
+> AI-generated reports should always be reviewed carefully. LLMs can hallucinate, therefore, AI-generated results should **not** be considered fully reliable without human verification.
 
 ### 5. Configure the launch script
 
@@ -139,8 +142,8 @@ export NEXTFLOW_BIN="/path/to/nextflow"
 # PORT=4242
 ```
 
+> [!NOTE]
 > All other paths default to `$HOME/gwasphere_tools` — no changes needed if you followed the setup steps above.
-
 > **Port:** If you change `PORT`, update the SSH tunnel command accordingly.
 
 You're all set! Head over to the [Tutorial](#tutorial-your-first-gwasphere-analysis) to see GWASphere in action and learn how to run your first analysis!
@@ -194,7 +197,8 @@ FID    IID    age   sex   PC1       PC2       PC3
 1003   1003   38    1     0.0041    0.0017    0.0012
 ```
 
-> **Tip:** `FID` and `IID` can be the same value if you do not use family structure. 
+> [!TIP]
+> `FID` and `IID` can be the same value if you do not use family structure. 
 
 ---
 
