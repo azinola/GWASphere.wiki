@@ -13,7 +13,7 @@ Welcome to the GWASphere wiki!
 2. [Software requirements](#Pre-requisites)
 3. [Installation](#Installation)
 4. [How to run GWASphere](#Input-data-format)
-5. [Tutorial](#Tutorial-GWASphere-analysis)
+5. [Tutorial](#Tutorial:-your-first-GWASphere-analysis)
 
 ---
 ## What inspired GWASphere?
@@ -44,7 +44,7 @@ You can start by checking the [software requirements](#Pre-requisites) and the [
 
 After that, you can read the documentation on [how to run GWASphere](#Input-data-format) and look at the [illustrated pipeline](#Graphical-visualization-of-the-GWASphere-workflow).
 
-Finally, if you want to test GWASphere, you can generate a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/) and follow the [Step-by-Step tutorial](#Tutorial-GWASphere-analysis).
+Finally, if you want to test GWASphere, you can generate a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/) and follow the [Step-by-Step tutorial](#Tutorial:-your-first-GWASphere-analysis).
 
 ---
 ## Pre-requisites:
@@ -143,7 +143,7 @@ export NEXTFLOW_BIN="/path/to/nextflow"
 
 > **Port:** If you change `PORT`, update the SSH tunnel command accordingly.
 
-You're all set! Head over to the [Tutorial](#Tutorial-GWASphere-analysis) to see GWASphere in action and learn how to run your first analysis!
+You're all set! Head over to the [Tutorial](#Tutorial:-your-first-GWASphere-analysis) to see GWASphere in action and learn how to run your first analysis!
 
 ---
 ## Input data format
@@ -169,7 +169,7 @@ GWASphere / nf-gwas requires two sets of genotype files:
 /path/to/imputed_chr22.vcf.gz
 ```
 
-The `gwasphere/tutorial` directory contains two scripts, `create_plink_files.sh` and `create_pheno_regenie.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](#Tutorial-GWASphere-analysis).
+The `gwasphere/tutorial` directory contains two scripts, `create_plink_files.sh` and `create_pheno_regenie.sh`, which prepare the input files in the format required by REGENIE. Instructions on how to use these scripts can be found in the [Tutorial section](#Tutorial:-your-first-GWASphere-analysis).
 
 ### Phenotype file
 
