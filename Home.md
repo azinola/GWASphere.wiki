@@ -10,6 +10,7 @@ Welcome to the GWASphere wiki!
 # Table of contents:
 
 1. [Introduction](#What-inspired-GWASphere?)
+2. [Privacy](#privacy)
 2. [Software requirements](#Pre-requisites)
 3. [Installation](#Installation)
 4. [How to run GWASphere](#Input-data-format)
@@ -35,6 +36,28 @@ GWASphere combines three modules in a single Shiny interface:
 Another important motivation was to **simplify** the interaction with high-performance computing (HPC) environments. By providing a web-based graphical interface, users can configure analyses, select input files, and explore results without having to interact directly with multiple command-line tools.
 
 Finally, GWASphere was designed **privacy-first**: all analyses and data processing are performed within the user's own computational environment, while optional AI-powered reports can provide additional insights into the results without requiring sensitive data to be sent to external services.
+
+---
+
+## Privacy
+
+GWASphere runs entirely on your own computing infrastructure: genotypes, phenotypes, summary statistics and results never leave your cluster.
+
+- **GWAS and post-GWAS analyses** (REGENIE, clumping, GWAS Catalog comparison, SnpEff, MAGMA, plots) run locally on the cluster, using reference files stored locally.
+- **AI-assisted reports** use a large language model running locally through Ollama: no data is sent to external AI services.
+- **The web interface** is protected by an access token created at every start and is reached through an SSH tunnel.
+
+**The only exception is the optional PubMed search** (enabled with *Run Novelty / GWAS Catalog + PubMed*). To retrieve the literature, it sends to NCBI PubMed:
+
+- the names of the genes near the lead SNPs;
+- the trait name;
+- the rsIDs of the lead SNPs.
+
+No individual-level data and no summary statistics are sent. If your results are confidential (e.g. unpublished, or covered by a data access agreement), disable this option.
+
+Software, containers and reference files (nf-gwas, the rsID file, the GWAS Catalog, MSigDB, GTEx, the Ollama model) are downloaded from the internet during installation or at the first run: these are downloads only, no data is uploaded.
+
+---
 
 ## Where to begin?
 
@@ -220,7 +243,13 @@ squeue -u $USER
 ssh -L 3838:COMPUTE_NODE:3838 username@login_node
 ```
 
-Open **http://localhost:3838** in your browser.
+To open the interface, use the address with the access token. It is printed in the job log (`out/`) and saved in the file `.gwasphere_token` in the directory from which you submitted `run.sh`:
+
+```bash
+cat .gwasphere_token
+```
+
+Copy the address (e.g. `http://localhost:3838/?token=...`) into your browser after opening the SSH tunnel.
 
 ---
 
@@ -355,14 +384,14 @@ Find the compute node on which the job is running (column `NODELIST`):
 ```bash
 squeue -u $USER
 ```
- 
+
 Then, **on your local machine**, open an SSH tunnel to that node:
  
 ```bash
 ssh -L 3838:COMPUTE_NODE:3838 username@login_node
 ```
- 
-and open **http://localhost:3838** in your browser.
+
+and open the address saved in `.gwasphere_token` (e.g. `http://localhost:3838/?token=...`).
  
 ### 8. Run the GWAS
  
@@ -450,6 +479,9 @@ Click **Validate inputs** before launching. Each check is shown with a colour:
 - 🔴 **error**: the analysis would fail, fix the input before launching.
  
 Then click **Launch downstream** to start the post-GWAS analysis.
+
+> [!NOTE]
+> The PubMed search is the only step that uses the internet: it sends gene names, the trait name and the rsIDs of the lead SNPs to NCBI PubMed (no individual-level data). See [Privacy](#privacy) for details.
  
 ### 10. Explore the results
  
