@@ -219,181 +219,263 @@ ssh -L 3838:COMPUTE_NODE:3838 username@login_node
 Open **http://localhost:3838** in your browser.
 
 ---
-## Tutorial GWASphere analysis
 
-### Generate the dataset:
-
-If you do not have a dataset available, you can generate and download a synthetic dataset using the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/).
-
-The portal allows you to customize your dataset by selecting:
-
-| Trait | |
-|---------|---------|
-| **Population** | EUR, EAS, CSA, AFR, AM|
-| **Sample size** | from 1.000 up to 2.000.000 |
-| **Phenotype** | Height, BMI, HDL cholesterol, Diastolic Blood Pressure (DBP), Triglyceride levels, Body weight, Heart rate, Alcohol consumption, HbA1c and Lymphocyte count |
-
-For this tutorial, the following parameters have been selected:
-* Population: EUR
-* Sample size: 10.000
-* Phenotype: Height, BMI and Triglyceride levels
-
-> **Recomendation**: We recommend selecting at least three phenotype variables to ensure a more comprehensive tutorial experience.
-
-### Download the dataset:
-
-Selecting the options indicated in the section before, go to the Download panel and select `Download SFTP script` in the directory `gwasphere/tutorial-EUR/vcf`, this is the file that contains the commands needed to retrieve the selected chromosome-level VCF files.
-
-After, run the following commands that will create a directory called `vcf/` inside `tutorial-EUR/`, where all VCF will be downloaded and stored:
-
+## Tutorial: your first GWASphere analysis
+ 
+This tutorial walks you through a complete GWASphere analysis on a synthetic dataset: from downloading the data, to running the GWAS, the post-GWAS analysis, and exploring the results.
+ 
+All commands assume that you work inside a folder called `tutorial-EUR/` in the GWASphere directory:
+ 
+```
+gwasphere/
+├── master/
+└── tutorial-EUR/      <- tutorial working directory
+    ├── vcf/           <- imputed genotypes (VCF, one file per chromosome)
+    └── plink/         <- PLINK files created in step 4
+```
+ 
 ```bash
-mkdir tutorial-EUR/vcf/
-cd tutorial-EUR/vcf/
-sftp -o "BatchMode=no" -b  synthetic_EUR_N10000_sftp.txt sftp2372@sftp.gm.eurac.edu
+mkdir -p gwasphere/tutorial-EUR
+cd gwasphere/tutorial-EUR
 ```
 
-> The file `synthetic_EUR_N10000_sftp.txt` represents the population (EUR) and sample size (10.000) selected, so if you chose different parameters, modify the script accordingly.
-
-### Verify the integrity:
-
-To verify that the VCF files have been downloaded correctly and are not corrupted, also download the SHA-256 checksum file (`Download HSA-256 checksum`) and place it in the same directory as the VCF files (`tutorial/vcf/`).
-
-Then, run the following command from that directory:
-
+---
+ 
+### 1. Generate a synthetic dataset
+ 
+If you do not have a dataset of your own, you can generate one with the [Synthetic Genomics Portal](https://syntheticdata.gm.eurac.edu/). The portal lets you choose:
+ 
+| Option | Available values |
+|---|---|
+| **Population** | EUR, EAS, CSA, AFR, AM |
+| **Sample size** | from 1,000 to 2,000,000 individuals |
+| **Phenotypes** | Height, BMI, HDL cholesterol, diastolic blood pressure (DBP), triglyceride levels, body weight, heart rate, alcohol consumption, HbA1c, lymphocyte count |
+ 
+For this tutorial we use:
+ 
+- **Population:** EUR
+- **Sample size:** 10,000
+- **Phenotypes:** Height, BMI and triglyceride levels
+ 
+> [!TIP]
+> Select at least three phenotypes: several features of GWASphere (e.g. the combined Manhattan plot and the cross-trait overlap) are only meaningful with more than one trait.
+ 
+### 2. Download the genotypes
+ 
+In the **Download** panel of the portal, select **Download SFTP script**. The script contains the commands that retrieve one VCF file per chromosome. Save it in `tutorial-EUR/vcf/`, then run the SFTP command shown by the portal from that folder:
+ 
+```bash
+mkdir -p vcf
+cd vcf
+sftp -o "BatchMode=no" -b synthetic_EUR_N10000_sftp.txt <your_sftp_user>@sftp.gm.eurac.edu
+```
+ 
+> [!NOTE]
+> The script name reflects the population and sample size you selected (here `EUR` and `N10000`). If you chose different options, use the name of your script.
+ 
+#### Verify the download
+ 
+To check that the VCF files are complete and not corrupted, also download the checksum file (**Download SHA-256 checksum**) into the same `vcf/` folder and run:
+ 
 ```bash
 sha256sum -c synthetic_EUR_N10000_SHA256SUMS.txt
 ```
-
-If the files have been downloaded successfully and their contents match the expected checksums, the command will return OK for each file.
-
-### Download the phenotype:
-
-For each selected phenotype, navigate to the `Phenotypes` section and click on `Download phenotype` to download the corresponding phenotype file.
-Save the downloaded file in the `tutorial/` directory.
-
-At the end you should have three files:
-* syn_rel1_chr.pheno1 (phenotype Height)
-* syn_rel1_chr.pheno2 (phenotype BMI)
-* syn_rel1_chr.pheno5 (phenotype Triglyceride levels)
-
-### Generate the PLINK files:
-
-To generate the PLINK files, you **must** modify this part of the script create_plink_files.sh:
-
-```
+ 
+Every file should be reported as `OK`.
+ 
+### 3. Download the phenotypes
+ 
+For each selected phenotype, open the **Phenotypes** section of the portal, click **Download phenotype** and save the file in `tutorial-EUR/`. You should now have three files:
+ 
+| File | Phenotype |
+|---|---|
+| `syn_rel1_chr.pheno1` | Height |
+| `syn_rel1_chr.pheno2` | BMI |
+| `syn_rel1_chr.pheno5` | Triglyceride levels |
+ 
+### 4. Create the PLINK files
+ 
+REGENIE fits its whole-genome model (step 1) on genotypes in PLINK format. Before submitting the script, set the SLURM partition of your cluster in `create_plink_files.sh`:
+ 
+```bash
 #SBATCH --partition=YOUR_PARTITION
 ```
-
-After submit the job:
-
+ 
+Then submit it:
+ 
 ```bash
 sbatch create_plink_files.sh
 ```
-
-### Generate the phenotype file:
-
-To generate the phenotype file in a format recognized be REGENIE, execute the script create_pheno_regenie.sh:
-
+ 
+The merged PLINK files (`syn_rel1_all.bed/.bim/.fam`) are written to `tutorial-EUR/plink/`.
+ 
+### 5. Create the phenotype file
+ 
+Convert the downloaded phenotypes into the format required by REGENIE:
+ 
 ```bash
 bash create_pheno_regenie.sh
 ```
-
-This step will generate a file called `phenotype.txt` present in `gwasphere/`.
-
-### Launch interface:
-
-To launch the web interface, submit the script `gwasphere/master/run.sh`:
-
-```bash
-sbatch ../master/run.sh
-```
-
-This will start the job, to access the web portal, perform the tunneling by identifying the node on which the job is running:
-
-```bash
-squeue -u $USER
-```
-
-And perform the tunneling on your local machine:
-
-```bash
-ssh -L 3838:COMPUTE_NODE:3838 username@login_node
-```
-
-At this point, open **http://localhost:3838** in your browser.
-
-### Set the parameters for the analysis
-
-#### Section General
-When you access the web interface, in the section `General` specify:
-* Output directory: set the path and name of the output directory (`/path/to/gwasphere/tutorial-EUR/output-gwas`)
-* Project name: write the name of the project (default my_project)
-* Partition: specify the name of the partition on which the job will run
-* Association build: Specify the genome reference you want to use (in this tutorial we will use hg38)
-> Tip: if you insert your email, you will receive (by default) an email when the job starts, fails or ends (you can change it by choosing the specific parameters)
-
-#### Section Genotypes specify
-
-For this section, we need to download the rsID file for annotation. In the directory `gwasphere/tutorial-EUR/` run the following command:
-
+ 
+This creates `tutorial-EUR/phenotype.txt`, with one column per trait.
+ 
+### 6. Download the rsID annotation file
+ 
+GWASphere uses this file to annotate the variants with their rsIDs. From `tutorial-EUR/`, run:
+ 
 ```bash
 wget https://resources.pheweb.org/rsids-v154-hg38.tsv.gz -O rsids-v154-hg38.tsv.gz
-echo -e "CHROM	POS	RSID	REF	ALT" | bgzip -c > rsids-v154-hg38.index.gz
+echo -e "CHROM\tPOS\tRSID\tREF\tALT" | bgzip -c > rsids-v154-hg38.index.gz
 zcat rsids-v154-hg38.tsv.gz | bgzip -c >> rsids-v154-hg38.index.gz
 tabix -s1 -b2 -e2 -S1 rsids-v154-hg38.index.gz
 ```
+ 
+This produces `rsids-v154-hg38.index.gz` and its index `rsids-v154-hg38.index.gz.tbi`. **Both** files are needed. `bgzip` and `tabix` are part of [htslib](https://github.com/samtools/htslib).
 
-This will produce the final file `rsids-v154-hg38.index.gz` which is the annotation file used for the GWAS analysis.
-
-> For this tutorial we will use version hg38, but if you prefer, you can modify and use hg19
-
-Then, specify these parameters:
-
-* Array genotypes: where the single-merged PLINK files are stored (`/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all{.bed,.bim,.fam}`)
-* Imputed genotypes: where the VCF for each chromosome are stored (`/path/to/gwasphere/tutorial-EUR/vcf/sym_rell_chr-*.vcf.gz`)
-* rsID file for annotation: path where the file rsids format .index.gz was stored (`/path/to/gwasphere/tutorial-EUR/rsids-v154-hg38.index.gz`)
-
-#### Section Phenotypes & Covariates
-
-In this section you will need to check `Use existing path` and specify the path to the file containing the phenotype (`/path/to/gwasphere/tutorial-EUR/phenotype.txt`).
-
-Then in the section `List of phenotypes`, select all the phenotypes downloaded (for this tutorial: BMI, HDL, DBP).
-
-Then to check if all files are correct, select `Validate inputs`, if all the file paths were correct, it will produce a summary of the analysis, reporting:
-* Genotypes: How many individuals there are (in this case 10.000)
-* Phenotypes: how many phenotype are present (in this case 10.000 because each individual has an associated phenotype)
-* Final N for analysis: final sample number for the analysis (in this case 10.000).
-
-After, you are ready to submit your first GWASphere analysis, press the `Run pipeline` green button and you are set, the pipeline will launch the analysis on your cluster!
-
-To see your job running on the cluster, search for the NAME my_project when doing:
-
+> [!NOTE]
+> This tutorial uses the hg38 build. To use hg19, download the hg19 version of the file instead.
+ 
+### 7. Launch the web interface
+ 
+From `tutorial-EUR/`, submit the interface job:
+ 
+```bash
+sbatch ../master/run.sh
+```
+ 
+> [!TIP]
+> GWASphere remembers the parameters of your last analysis in the folder from which you launch `run.sh`. If you relaunch the interface from `tutorial-EUR/`, the forms are pre-filled with the paths you used before.
+ 
+Find the compute node on which the job is running (column `NODELIST`):
+ 
 ```bash
 squeue -u $USER
 ```
+ 
+Then, **on your local machine**, open an SSH tunnel to that node:
+ 
+```bash
+ssh -L 3838:COMPUTE_NODE:3838 username@login_node
+```
+ 
+and open **http://localhost:3838** in your browser.
+ 
+### 8. Run the GWAS
+ 
+Open the **Run GWAS** tab and fill in the form.
+ 
+#### General
+ 
+| Field | Value |
+|---|---|
+| **Output directory** | `/path/to/gwasphere/tutorial-EUR/output-GWAS-EUR` |
+| **Project name** | a name for the analysis (default: `my_project`) |
+| **Partition** | the SLURM partition on which the job will run |
+| **Association build** | `hg38` |
+ 
+> [!TIP]
+> Enter your email address to receive a notification from SLURM when the job starts (**BEGIN**), ends (**END**) or fails (**FAIL**). All three are selected by default: click a button to turn it off.
+ 
+#### Genotypes
+ 
+| Field | Value |
+|---|---|
+| **Array genotypes** (PLINK prefix) | `/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all{.bed,.bim,.fam}` |
+| **Imputed genotypes** (VCF) | `/path/to/gwasphere/tutorial-EUR/vcf/syn_rel1_chr*.vcf.gz` |
+| **rsID file for annotation** | `/path/to/gwasphere/tutorial-EUR/rsids-v154-hg38.index.gz` |
+ 
+#### Phenotypes & Covariates
+ 
+1. Select **Use existing path** and enter the phenotype file: `/path/to/gwasphere/tutorial-EUR/phenotype.txt`.
+2. In **List of phenotypes**, select the three traits: Height, BMI and triglyceride levels.
+ 
+#### Validate and run
+ 
+Click **Validate inputs**. If all paths are correct, GWASphere shows a summary of the analysis:
+ 
+- **Genotypes:** number of individuals in the PLINK files (here 10,000);
+- **Phenotypes:** number of individuals with phenotype data (here 10,000);
+- **Final N for analysis:** number of individuals included in the GWAS, i.e. those with both genotypes and phenotypes (here 10,000).
+ 
+Then click the green **Run pipeline** button. A pop-up confirms the submission with the SLURM job ID. To follow the job on the cluster, look for the job named after your project (e.g. `my_project`):
+ 
+```bash
+squeue -u $USER
+```
+ 
+> [!IMPORTANT]
+> Submitting the job can take up to 5 minutes. If no confirmation appears right after clicking **Run pipeline**, wait before clicking again, to avoid submitting the same analysis twice.
+ 
+### 9. Run the post-GWAS analysis
+ 
+When the GWAS has finished (if you entered your email, you receive a message with the status `COMPLETED`), open the **Run Post-GWAS analysis** tab and fill in:
+ 
+| Field | Value |
+|---|---|
+| **REGENIE results directory** | `/path/to/gwasphere/tutorial-EUR/output-GWAS-EUR` |
+| **Output directory** | `/path/to/gwasphere/tutorial-EUR/output-post-GWAS-EUR` |
+| **PLINK reference file prefix** | `/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all` |
+ 
+> [!NOTE]
+> For the REGENIE results you can enter either the GWAS output directory or its `results/` subfolder: GWASphere finds the `.regenie.gz` files in both cases.
+ 
+Enable **Run MAGMA** and **Run Novelty / GWAS Catalog + PubMed**.
+ 
+For the novelty analysis, GWASphere must know which GWAS Catalog trait corresponds to each of your traits:
+ 
+- **One trait:** enter its name **as written in the GWAS Catalog** in **Trait string** (e.g. `body mass index`, not `BMI`).
+- **Several traits** (as in this tutorial): provide a **trait mapping file** in `.xlsx`, `.xls`, `.csv`, `.tsv` or `.txt` format with at least these two columns (other columns are ignored):
+  - `trait`: the name of the `.regenie.gz` file without the extension (e.g. `BMI` for `BMI.regenie.gz`);
+  - `EFO_ID`: the identifier of the trait in the GWAS Catalog (e.g. `EFO_0004340`; IDs such as `OBA_...` are also accepted).
+ 
+  Example (`trait_map.csv`):
+ 
+  ```
+  trait,EFO_ID
+  Height,OBA_VT0001253
+  BMI,EFO_0007789
+  Triglyceride,EFO_0004530
+  ```
+ 
+  The `trait` values must match the names of your `.regenie.gz` files. You can look up any ID at the [GWAS Catalog](https://www.ebi.ac.uk/gwas/home).
+ 
+Click **Validate inputs** before launching. Each check is shown with a colour:
+ 
+- 🟢 **valid**;
+- 🟡 **warning**: the analysis can run, but check the message (e.g. the output directory already exists and results may be overwritten, or an optional file is missing and that step will be skipped);
+- 🔴 **error**: the analysis would fail, fix the input before launching.
+ 
+Then click **Launch downstream** to start the post-GWAS analysis.
+ 
+### 10. Explore the results
+ 
+When the post-GWAS analysis has finished, open the **Explore results** tab and enter the post-GWAS output directory (`/path/to/gwasphere/tutorial-EUR/output-post-GWAS-EUR`) to browse the results interactively, trait by trait, to generate the AI report and the final HTML report.
 
-> It may take up to 5 minutes to appear the job on the cluster, so if after pressing the button Run pipeline, you do not see a green pop-up confirming the jobID, wait before submitting another job.
-
-### Post-GWAS analysis:
-
-When the analysis is complete, if you have selected the option, you will receive an email reporting the job as COMPLETED.
-
-To perform the post-GWAS analysis, select the Run post-GWAS analysis tab on the [***localhost***](http://localhost:3838/) and indicate:
-
-Regenie results directory: `/path/to/gwasphere/tutorial-EUR/output-gwas`
-Post GWAS output directory: `/path/to/gwasphere/tutorial-EUR/output-post-gwas`
-PLINK reference file prefix: `/path/to/gwasphere/tutorial-EUR/plink/syn_rel1_all`
-
-Set on `Run MAGMA` and `Run Novelty/GWAS Catalog + PubMed`, validate the parameters and start the post-GWAS analysis!
-
-> Note: when providing multiple traits, the interface accepts different file formats (.csv, .tsv, .xlsx and .txt), these files must contain at least two columns named EFO_ID (the EFO_ID of the trait) and trait (is the name of the regenie.gz file), otherwise the analysis will fail.
-
-> Tip: during the validation step there are three possible colors: 
->* 🟢 The input is valid
->* 🔴 The input is invalid and the analysis will fail
->* 🟡 The input is valid, but the output may already be present (for example the post-GWAS was already run and the output directory is present)
-
-When the analysis is completed, we can move to the "Explore the results" section, where by inserting the path of where the output were saved (`/path/to/gwasphere/tutorial-EUR/output-gwas`) it is possible to visualize the results
-
-
-
+### 11. Compare traits and populations
+ 
+GWASphere can show several traits and several datasets together, both in **Explore results** and in the HTML report.
+ 
+#### Several traits in one dataset
+ 
+When a dataset contains more than one trait, as in this tutorial, GWASphere compares the candidate SNPs of the different traits:
+ 
+- in **Explore results**, open **Cross-trait overlap** in the side menu;
+- in the HTML report, select **Cross-trait candidate SNP overlap** among the report sections.
+ 
+This section reports how many candidate SNPs are shared between each pair of traits (e.g. Height and BMI), with the list of shared SNPs. Shared SNPs can point to loci with pleiotropic effects.
+ 
+#### Several datasets: a second population
+ 
+To compare populations, repeat the whole tutorial with the **EAS** population, keeping the same sample size (10,000) and the same phenotypes (Height, BMI and triglyceride levels). Use a separate working directory, for example `tutorial-EAS/`, and separate output directories (`output-GWAS-EAS`, `output-post-GWAS-EAS`), so that the results of the two populations are not mixed.
+ 
+Then, in **Explore results**:
+ 
+1. enter the post-GWAS output directory of the EUR analysis;
+2. click **Add dataset** and enter the post-GWAS output directory of the EAS analysis;
+3. open **Cross-dataset overlap** in the side menu.
+ 
+This section reports, for each trait, how many candidate SNPs are shared between the two populations (e.g. Height in EUR vs Height in EAS), with the list of shared SNPs.
+ 
+#### Include the comparisons in the HTML report
+ 
+When generating the HTML report, select both datasets and the sections **Cross-trait candidate SNP overlap** and **Cross-dataset candidate SNP overlap**. The comparisons are shown at the end of the report, after the results of the individual traits, with the number of shared candidate SNPs between traits within each dataset and between the two populations for the same trait.
